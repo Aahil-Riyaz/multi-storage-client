@@ -171,7 +171,7 @@ class MultiStorageAsyncFileSystem(AsyncFileSystem):
         """
         return await self.asynchronize_sync(self.rm_file, path, **kwargs)
 
-    async def _rm(self, path, recursive=False, batch_size=None, **kwargs):
+    async def _rm(self, path, recursive=False, batch_size=None, maxdepth=None, **kwargs):
         """
         Asynchronously removes a file or directory.
         Instead of using the implementation in the parent class to expand the path and parallel delete the files,
@@ -180,6 +180,7 @@ class MultiStorageAsyncFileSystem(AsyncFileSystem):
         :param path: The file or directory path to remove.
         :param recursive: Whether to recursively remove directories.
         :param batch_size: The number of files to process in each batch.
+        :param maxdepth: Unused. Directory deletion is delegated to the StorageClient.
         :param kwargs: Additional arguments for remove functionality.
         """
 
